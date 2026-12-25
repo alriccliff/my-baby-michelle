@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080510">
+  <title>My Baby Michelle ❤️</title>
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/memories.css">
+</head>
+
+<body>
+
+  <!-- CINEMATIC INTRO -->
+  <main id="universe">
+    <div class="nebula"></div>
+    <div class="stars" id="stars"></div>
+    <div class="gold-particles" id="particles"></div>
+
+    <section id="intro" class="intro">
+      <p class="intro-label">A LITTLE UNIVERSE MADE FOR YOU</p>
+
+      <h1 id="mainTitle">
+        My Baby <span>Michelle</span>
+      </h1>
+
+      <div class="gold-line"></div>
+
+      <p id="welcomeMessage">
+        Welcome to your little universe, my baby.
+        I've prepared a few things for you.
+        Let me show you around...
+      </p>
+
+      <button id="startButton" disabled>
+        START YOUR JOURNEY ✦
+      </button>
+
+      <p class="intro-footer">
+        MADE WITH LOVE · JUST FOR YOU
+      </p>
+    </section>
+  </main>
+
+  <!-- HOMEPAGE -->
+  <section id="home" class="home hidden">
+
+    <header class="hero">
+      <p class="home-label">YOUR LITTLE UNIVERSE</p>
+
+      <h1>Welcome home,<br>
+        <span>Michelle ❤️</span>
+      </h1>
+
+      <p class="hero-message">
+        In a universe full of stars,<br>
+        you will always be my favourite.
+      </p>
+
+      <div class="hero-decoration">✦</div>
+    </header>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section">
+      <p class="section-label">A DAY MADE FOR YOU</p>
+      <h2>Your Birthday Countdown</h2>
+
+      <div id="countdown">
+        <div><span id="days">00</span><small>DAYS</small></div>
+        <div><span id="hours">00</span><small>HOURS</small></div>
+        <div><span id="minutes">00</span><small>MINUTES</small></div>
+        <div><span id="seconds">00</span><small>SECONDS</small></div>
+      </div>
+
+      <p>Counting every moment until your special day.</p>
+    </section>
+
+    <!-- JOURNEY CHAPTERS -->
+    <section class="chapters">
+      <p class="section-label">MADE WITH LOVE</p>
+      <h2>Your Little Journey</h2>
+      <p>Every little corner holds something for you.</p>
+
+      <div class="chapter-grid">
+
+        <article class="chapter-card">
+          <div class="chapter-icon">🌸</div>
+          <h3>Our Memories</h3>
+          <p>Little moments. Beautiful memories. Our story.</p>
+          <button onclick="showChapter('memories')">OPEN MEMORIES</button>
+        </article>
+
+        <article class="chapter-card">
+          <div class="chapter-icon">🎵</div>
+          <h3>Our Soundtrack</h3>
+          <p>A little music for the girl who owns my heart.</p>
+          <button onclick="showChapter('music')">PLAY OUR SONGS</button>
+        </article>
+
+        <article class="chapter-card">
+          <div class="chapter-icon">💌</div>
+          <h3>A Letter For You</h3>
+          <p>Some things are too special to say out loud.</p>
+          <button onclick="showChapter('letter')">OPEN YOUR LETTER</button>
+        </article>
+
+        <article class="chapter-card">
+          <div class="chapter-icon">✨</div>
+          <h3>Hidden Surprises</h3>
+          <p>Somewhere in this universe, little secrets are waiting.</p>
+          <button onclick="showChapter('surprises')">FIND SURPRISES</button>
+        </article>
+
+        <article class="chapter-card gift-card">
+          <div class="chapter-icon">🎁</div>
+          <h3>Your Special Gift</h3>
+          <p>A little something made just for you.</p>
+          <button onclick="showChapter('gift')">DISCOVER YOUR GIFT</button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CHAPTER CONTENT -->
+    <section id="chapterContent" class="chapter-content hidden">
+      <button onclick="closeChapter()">← BACK TO YOUR UNIVERSE</button>
+      <div id="chapterDisplay"></div>
+    </section>
+
+    <!-- THEME PICKER -->
+    <section class="theme-section">
+      <p class="section-label">YOUR WORLD, YOUR MAGIC</p>
+      <h2>Michelle's Living Universe</h2>
+      <p>Choose the atmosphere of your little universe.</p>
+
+      <div class="theme-buttons">
+        <button onclick="selectTheme('royal')">🌌 Royal Galaxy</button>
+        <button onclick="selectTheme('garden')">🌸 Enchanted Garden</button>
+        <button onclick="selectTheme('ocean')">🌊 Midnight Ocean</button>
+        <button onclick="selectTheme('velvet')">🌹 Velvet Romance</button>
+        <button onclick="selectTheme('lavender')">🦋 Lavender Dreams</button>
+        <button onclick="selectTheme('golden')">✨ Golden Universe</button>
+      </div>
+
+      <button onclick="resumeAutomaticThemes()">
+        RESUME AUTOMATIC MAGIC
+      </button>
+    </section>
+
+    <footer>
+      <div class="footer-star">✦</div>
+      <p>Made with all my love.</p>
+      <h3>My Baby Michelle ❤️</h3>
+      <small>DECEMBER 26, 2026</small>
+    </footer>
+<footer class="site-graffiti">
+    <span>MADE BY ALRIC CLIFF</span>
+    <p>BUILT WITH LOVE · DECEMBER 26, 2026</p>
+</footer>
+  </section>
+
+<script src="js/app.js"></script>
+<script src="js/navigation.js?v=5"></script>
+<script src="js/memories.js?v=1"></script>
+<script src="js/intro.js?v=2"></script>
+<script src="js/themes.js"></script>
+<script src="js/countdown.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+
+/* ROYAL GALAXY */
+[data-theme="royal"] {
+  --background: #080510;
+  --purple: #8b4bca;
+  --gold: #e8c879;
+  --soft-gold: #f8e7b1;
+  --theme-glow: #60268c;
+}
+
+/* ENCHANTED GARDEN */
+[data-theme="garden"] {
+  --background: #07130e;
+  --purple: #287653;
+  --gold: #d8c477;
+  --soft-gold: #f0e6b0;
+  --theme-glow: #176b46;
+}
+
+/* MIDNIGHT OCEAN */
+[data-theme="ocean"] {
+  --background: #06101e;
+  --purple: #315f9e;
+  --gold: #b9d7ec;
+  --soft-gold: #e3f1ff;
+  --theme-glow: #174a7b;
+}
+
+/* VELVET ROMANCE */
+[data-theme="velvet"] {
+  --background: #190810;
+  --purple: #8e294c;
+  --gold: #d9a96e;
+  --soft-gold: #f4d9bb;
+  --theme-glow: #79213c;
+}
+
+/* LAVENDER DREAMS */
+[data-theme="lavender"] {
+  --background: #110b20;
+  --purple: #9978d6;
+  --gold: #e5c9ee;
+  --soft-gold: #f5eaff;
+  --theme-glow: #7551b6;
+}
+
+/* GOLDEN UNIVERSE */
+[data-theme="golden"] {
+  --background: #100c05;
+  --purple: #99702e;
+  --gold: #e7b94e;
+  --soft-gold: #ffedb4;
+  --theme-glow: #91641c;
+}
+
+body {
+  background: var(--background);
+  transition: background 2s ease;
+}
+
+#universe {
+  background:
+    radial-gradient(ellipse at 50% 50%, var(--theme-glow) 0%, transparent 60%),
+    var(--background);
+  transition: background 2s ease;
+}
+
+#mainTitle span {
+  color: var(--soft-gold);
+  text-shadow: 0 0 15px var(--gold);
+  transition: color 2s ease, text-shadow 2s ease;
+}
+
+/* APPLY LIVING THEMES THROUGHOUT THE WEBSITE */
+
+body,
+#universe,
+.home {
+  background-color: var(--background);
+  transition: background 2s ease, background-color 2s ease;
+}
+
+.home {
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      var(--theme-glow) 0%,
+      transparent 65%
+    ),
+    var(--background);
+}
+
+.home h2 {
+  color: var(--soft-gold);
+  text-shadow: 0 0 20px var(--gold);
+  transition: color 2s ease, text-shadow 2s ease;
+}
+
+.home-label,
+.home-decoration {
+  color: var(--gold);
+  transition: color 2s ease;
+}
+
+.home-content > p:not(.home-label) {
+  color: var(--soft-gold);
+}
+
+/* ===================================
+   ATMOSPHERE VISIBILITY FIX
+=================================== */
+
+#atmosphere {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#environment-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  overflow: hidden;
+}
+
+.atmosphere-glow {
+  z-index: 1;
+}
+
+#universe,
+.home {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+/* Make the original nebula transparent too */
+.nebula {
+  background:
+    radial-gradient(ellipse at 35% 45%, #60268c55, transparent 35%),
+    radial-gradient(ellipse at 65% 55%, #321b7850, transparent 38%);
+}
+
+/* Make environmental particles clearly visible */
+.environment-particle {
+  display: block !important;
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform, opacity;
+}

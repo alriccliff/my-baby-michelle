@@ -1,0 +1,266 @@
+
+@keyframes galaxyAwakens {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(0deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.2) rotate(12deg);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes floatParticle {
+  from {
+    transform: translateY(110vh) translateX(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.9;
+  }
+
+  85% {
+    opacity: 0.8;
+  }
+
+  to {
+    transform: translateY(-10vh) translateX(50px);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes titleReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+    filter: blur(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes lineReveal {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 180px;
+  }
+}
+
+/* ==================================
+   MICHELLE'S ATMOSPHERE ENGINE
+================================== */
+
+#atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--background);
+  transition: background 2s ease;
+}
+
+.atmosphere-glow {
+  position: absolute;
+  inset: -25%;
+  opacity: 0.45;
+  filter: blur(65px);
+  background:
+    radial-gradient(ellipse at 30% 40%, var(--theme-glow), transparent 45%);
+  animation: atmosphereDrift 18s ease-in-out infinite alternate;
+  transition: background 2s ease;
+}
+
+#environment-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.environment-particle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--opacity);
+  background: var(--particle-color);
+  box-shadow: 0 0 12px var(--particle-color);
+  animation: environmentFloat var(--duration) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+/* Stars */
+[data-theme="royal"] .environment-particle,
+[data-theme="lavender"] .environment-particle {
+  border-radius: 50%;
+}
+
+/* Fireflies */
+[data-theme="garden"] .environment-particle {
+  border-radius: 50%;
+  box-shadow: 0 0 18px 4px var(--particle-color);
+}
+
+/* Ocean bubbles */
+[data-theme="ocean"] .environment-particle {
+  border: 1px solid var(--particle-color);
+  border-radius: 50%;
+  background: transparent;
+}
+
+/* Rose petals */
+[data-theme="velvet"] .environment-particle {
+  border-radius: 80% 0 80% 0;
+  transform: rotate(35deg);
+}
+
+/* Dream clouds */
+[data-theme="lavender"] .atmosphere-glow {
+  filter: blur(85px);
+  opacity: 0.55;
+}
+
+/* Golden dust */
+[data-theme="golden"] .environment-particle {
+  border-radius: 50%;
+  box-shadow: 0 0 15px 3px var(--particle-color);
+}
+
+@keyframes atmosphereDrift {
+  from {
+    transform: translate(-3%, -2%) scale(0.95);
+  }
+
+  to {
+    transform: translate(3%, 2%) scale(1.12);
+  }
+}
+
+@keyframes environmentFloat {
+  from {
+    transform: translate3d(-15px, 20px, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(25px, -35px, 0) rotate(100deg);
+  }
+}
+
+/* Keep actual website content above atmosphere */
+#universe,
+.home {
+  position: relative;
+  z-index: 1;
+}
+
+/* MICHELLE'S LIVING WORLD */
+
+#living-world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#universe,
+.home {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+.world-particle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--particle-color);
+  box-shadow: 0 0 12px var(--particle-color);
+  opacity: 0;
+  animation: worldTwinkle var(--duration) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+.world-actor {
+  position: absolute;
+  left: -60px;
+  font-size: var(--actor-size);
+  opacity: 0;
+  filter: drop-shadow(0 0 9px rgba(255,255,255,.25));
+  animation: actorJourney var(--travel-time) linear forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes worldTwinkle {
+  0% {
+    opacity: .15;
+    transform: scale(.7);
+  }
+  100% {
+    opacity: .9;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes actorJourney {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-15deg);
+  }
+  12% {
+    opacity: .9;
+  }
+  50% {
+    transform: translate3d(50vw, -35px, 0) rotate(15deg);
+  }
+  85% {
+    opacity: .85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(115vw, 35px, 0) rotate(-15deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-particle,
+  .world-actor {
+    animation: none;
+    display: none;
+  }
+}

@@ -1,0 +1,466 @@
+
+:root {
+  --background: #080510;
+  --purple: #8b4bca;
+  --gold: #e8c879;
+  --soft-gold: #f8e7b1;
+  --theme-glow: #60268c;
+  --text: #f7efff;
+  --muted: #bdb2ce;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: .3s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #e8c87955;
+}
+
+#universe {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, #30164b 0%, transparent 55%),
+    var(--background);
+}
+
+.intro {
+  width: 90%;
+  max-width: 850px;
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeUp 2s ease;
+}
+
+.intro-label,
+.home-label,
+.section-label {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 5px;
+  margin-bottom: 25px;
+}
+
+.intro h1 {
+  font-size: clamp(40px, 8vw, 90px);
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.intro h1 span,
+.hero h1 span {
+  color: var(--gold);
+  text-shadow: 0 0 30px #e8c87955;
+}
+
+.gold-line {
+  width: 120px;
+  height: 2px;
+  margin: 25px auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+#welcomeMessage {
+  max-width: 500px;
+  margin: auto;
+  line-height: 1.9;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+#startButton {
+  margin-top: 40px;
+  padding: 17px 35px;
+  border: 1px solid var(--gold);
+  background: #21142f;
+  color: var(--gold);
+  letter-spacing: 2px;
+  border-radius: 40px;
+}
+
+#startButton:disabled {
+  opacity: .4;
+  cursor: wait;
+}
+
+.intro-footer {
+  margin-top: 55px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #867795;
+}
+
+/* HOMEPAGE */
+
+.home {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #30164b66, transparent 60%),
+    var(--background);
+}
+
+.hero {
+  min-height: 75vh;
+  padding: 100px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 75px);
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.hero-message {
+  margin-top: 30px;
+  color: var(--muted);
+  line-height: 2;
+  font-size: 18px;
+}
+
+.hero-decoration {
+  color: var(--gold);
+  font-size: 30px;
+  margin-top: 40px;
+  animation: twinkle 3s infinite;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: #ffffff04;
+}
+
+h2 {
+  font-size: clamp(28px, 5vw, 42px);
+  font-weight: 300;
+  margin-bottom: 20px;
+}
+
+.countdown-section > p:last-child,
+.chapters > p,
+.theme-section > p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+#countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 40px auto;
+}
+
+#countdown div {
+  width: 100px;
+  padding: 20px 10px;
+  background: #21142f99;
+  border: 1px solid #e8c87944;
+  border-radius: 15px;
+  box-shadow: 0 0 25px #00000022;
+}
+
+#countdown span {
+  display: block;
+  font-size: 38px;
+  color: var(--gold);
+}
+
+#countdown small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* CHAPTERS */
+
+.chapters {
+  padding: 100px 7%;
+  text-align: center;
+}
+
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.chapter-card {
+  padding: 35px 25px;
+  border: 1px solid #e8c87933;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #21142fdd, #0e0918dd);
+  transition: .5s ease;
+}
+
+.chapter-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 45px #8b4bca22;
+}
+
+.chapter-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.chapter-card h3 {
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 15px;
+}
+
+.chapter-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 55px;
+}
+
+.chapter-card button,
+.chapter-content > button {
+  margin-top: 25px;
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid #e8c87977;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.gift-card {
+  border-color: #e8c87977;
+  background: linear-gradient(145deg, #38220f99, #0e0918);
+}
+
+/* THEMES */
+
+.theme-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: #ffffff04;
+}
+
+.theme-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 35px auto;
+  max-width: 800px;
+}
+
+.theme-buttons button,
+.theme-section > button {
+  padding: 14px 20px;
+  background: #21142f;
+  border: 1px solid #e8c87955;
+  color: var(--soft-gold);
+  border-radius: 30px;
+}
+
+.theme-section > button {
+  margin-top: 15px;
+}
+
+/* CHAPTER DISPLAY */
+
+.chapter-content {
+  text-align: center;
+  padding: 60px 20px;
+  min-height: 300px;
+}
+
+.chapter-content h2 {
+  color: var(--gold);
+  margin-top: 35px;
+}
+
+.chapter-content p {
+  color: var(--muted);
+  line-height: 2;
+  margin-top: 20px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 70px 20px;
+  color: var(--muted);
+  line-height: 2.5;
+}
+
+.footer-star {
+  color: var(--gold);
+  font-size: 35px;
+}
+
+footer h3 {
+  color: var(--gold);
+  font-weight: 300;
+  font-size: 25px;
+}
+
+footer small {
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 65vh;
+    padding-top: 70px;
+  }
+
+  .intro-label,
+  .home-label,
+  .section-label {
+    letter-spacing: 3px;
+  }
+
+  #countdown {
+    gap: 10px;
+  }
+
+  #countdown div {
+    width: 72px;
+    padding: 15px 5px;
+  }
+
+  #countdown span {
+    font-size: 28px;
+  }
+
+  .chapters {
+    padding: 70px 20px;
+  }
+}
+
+.memory-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  max-width: 750px;
+  margin: 35px auto;
+}
+
+.memory-placeholder {
+  min-height: 170px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  background: linear-gradient(145deg, #30164b, #140c20);
+  border: 1px solid #e8c87955;
+  border-radius: 18px;
+  color: var(--gold);
+}
+
+.music-player,
+.love-letter {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 30px;
+  border: 1px solid #e8c87955;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #21142f, #0e0918);
+}
+
+.music-art {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.music-player audio {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.music-note {
+  font-size: 12px;
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+.love-letter {
+  text-align: left;
+  line-height: 2;
+  color: var(--soft-gold);
+}
+
+.love-letter h3 {
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.love-letter p {
+  margin-bottom: 20px;
+}
+
+.letter-signature {
+  text-align: right;
+  color: var(--gold);
+}
+
+.chapter-content button {
+  margin: 10px;
+  padding: 12px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  color: var(--gold);
+  background: #21142f;
+}
+
+.gift-box {
+  font-size: 100px;
+  margin: 30px;
+  animation: twinkle 3s infinite;
+}

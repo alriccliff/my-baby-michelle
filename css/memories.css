@@ -1,0 +1,225 @@
+/* ============================================
+   MICHELLE'S MEMORIES GALLERY
+============================================ */
+
+.memories-gallery {
+    width: min(1150px, 94%);
+    margin: 0 auto;
+    padding: 35px 0 70px;
+    text-align: center;
+}
+
+.memories-eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 14px;
+}
+
+.memories-gallery h2 {
+    color: var(--soft-gold);
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.memories-intro {
+    max-width: 620px;
+    margin: 0 auto 45px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.memories-section-title {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 400;
+    margin: 35px 0 22px;
+}
+
+.memory-photo-grid,
+.memory-video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    text-align: left;
+}
+
+.memory-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(232, 200, 121, 0.2);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.035);
+    padding: 8px;
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.memory-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.memory-media-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #080510;
+    aspect-ratio: 4 / 5;
+}
+
+.memory-media-frame img,
+.memory-media-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.memory-media-frame img {
+    cursor: zoom-in;
+    transition: transform .4s ease;
+}
+
+.memory-card:hover .memory-media-frame img {
+    transform: scale(1.04);
+}
+
+.memory-video-card .memory-media-frame {
+    aspect-ratio: 16 / 10;
+}
+
+.memory-video-card video {
+    object-fit: contain;
+}
+
+.memory-watermark {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 2;
+    padding: 5px 8px;
+    border-radius: 4px;
+    color: #fff4d4;
+    background: rgba(0, 0, 0, 0.58);
+    font-size: 8px;
+    letter-spacing: 1px;
+    pointer-events: none;
+}
+
+.memory-card figcaption {
+    padding: 11px 5px 5px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.memories-ending {
+    max-width: 650px;
+    margin: 50px auto 10px;
+    color: var(--soft-gold);
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.memory-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    padding: 45px 20px;
+    background: rgba(0, 0, 0, 0.94);
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-lightbox.active {
+    display: flex;
+}
+
+.memory-lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.memory-lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 42px;
+}
+
+@media (max-width: 600px) {
+    .memory-photo-grid,
+    .memory-video-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .memory-card {
+        padding: 5px;
+    }
+
+    .memory-watermark {
+        font-size: 6px;
+        right: 5px;
+        bottom: 5px;
+    }
+}
+/* Graffiti signature at the bottom of the website */
+
+.memory-watermark {
+    display: none;
+}
+
+.site-graffiti {
+    position: relative;
+    width: 100%;
+    padding: 55px 15px 40px;
+    margin-top: 50px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.site-graffiti::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 90px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--theme-glow);
+    filter: blur(65px);
+    opacity: .5;
+}
+
+.site-graffiti span {
+    position: relative;
+    display: inline-block;
+    color: var(--soft-gold);
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(25px, 6vw, 48px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+    -webkit-text-stroke: 1px var(--gold);
+    text-shadow:
+        3px 3px 0 #58218a,
+        6px 6px 0 #241033,
+        0 0 15px var(--gold),
+        0 0 28px var(--theme-glow);
+}
+
+.site-graffiti p {
+    position: relative;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 4px;
+}
